@@ -1,0 +1,39 @@
+# Автосборка APK через EAS Build при каждом пуше в main.
+# Требуется один секрет: EXPO_TOKEN (https://expo.dev/settings/access-tokens)
+# и одноразовый `eas init` локально (запишет projectId в app.json).
+#
+# Готовый APK: https://expo.dev → ваш проект → Builds → Download.
+# Запуск вручную: вкладка Actions → Build APK (EAS) → Run workflow.
+
+name: Build APK (EAS)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build APK on EAS (cloud)
+        run: eas build -p android --profile preview --non-interactive --no-wait
+
+      - name: Build submitted
+        run: |
+          echo "Сборка отправлена в Expo Cloud (не блокирует runner)."
+          echo "Готовый APK появится через 5-15 минут: https://expo.dev -> ваш проект -> Builds"

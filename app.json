@@ -1,0 +1,38 @@
+{
+  "expo": {
+    "name": "НутриСкан",
+    "slug": "nutriscan",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#F4F6F1",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F4F6F1"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "android": {
+      "package": "com.nutriscan.app",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#128A4F"
+      },
+      "permissions": ["CAMERA", "POST_NOTIFICATIONS", "VIBRATE"]
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nutriscan.app"
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Камера нужна для сканирования штрихкодов продуктов."
+        }
+      ]
+    ]
+  }
+}
