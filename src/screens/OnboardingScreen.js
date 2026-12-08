@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { useStore } from '../store';
-import { calcTargets } from '../calc';
+import { calcTargets, fmtL } from '../calc';
 import { Btn, Field, Title } from '../components/ui';
 
 const STEPS = 4;
@@ -197,7 +197,7 @@ export default function OnboardingScreen() {
                   ['🥩 Белки', t.p + ' г'],
                   ['🥑 Жиры', t.f + ' г'],
                   ['🍞 Углеводы', t.c + ' г'],
-                  ['💧 Вода', (t.water / 1000).toLocaleString('ru-RU') + ' л'],
+                  ['💧 Вода', fmtL(t.water / 1000) + ' л'],
                 ].map((row) => (
                   <View key={row[0]} style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 4 }}>
                     <Text style={{ color: palette.deep, fontWeight: '600' }}>{row[0]}</Text>

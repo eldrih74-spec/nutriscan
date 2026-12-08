@@ -27,22 +27,34 @@ export function shiftKey(key, delta) {
   return todayKey(new Date(y, m - 1, d + delta));
 }
 
+/* Ручное форматирование вместо Intl: Hermes на части устройств
+   не содержит полной локализации, и toLocaleString('ru-RU') падает. */
+const MONTHS_RU = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+const MONTHS_SHORT = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+const WEEKDAYS_RU = ['воскресенье', 'понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота'];
+
 export function ruDate(key) {
   const [y, m, d] = key.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('ru-RU', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  });
+  return WEEKDAYS_RU[new Date(y, m - 1, d).getDay()] + ', ' + d + ' ' + MONTHS_RU[m - 1];
 }
 
 export function ruShort(key) {
-  const [y, m, d] = key.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+  const [, m, d] = key.split('-').map(Number);
+  return d + ' ' + MONTHS_SHORT[m - 1];
+}
+
+function groupDigits(s) {
+  return s.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
 }
 
 export function fmtN(v) {
-  return Math.round(v).toLocaleString('ru-RU');
+  const r = Math.round(Number(v) || 0);
+  return (r < 0 ? '-' : '') + groupDigits(String(Math.abs(r)));
+}
+
+/* литры с одной десятичной: 2,5 */
+export function fmtL(liters) {
+  return (Math.round((Number(liters) || 0) * 10) / 10).toFixed(1).replace('.', ',');
 }
 
 export function clampN(v, a, b) {

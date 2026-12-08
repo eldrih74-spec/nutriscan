@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Alert, Modal, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import { useStore } from '../store';
-import { calcTargets, fmtN } from '../calc';
+import { calcTargets, fmtL, fmtN } from '../calc';
 import { DB } from '../products';
 import { Btn, Card, Chip, Field, Seg, Sub, SwitchRow, Title } from '../components/ui';
 
@@ -62,7 +62,7 @@ export default function ProfileScreen() {
           <Chip label="Изменить" onPress={() => setEditOpen(true)} />
         </View>
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
-          {[['ккал / день', fmtN(t.kcal)], ['воды / день', (t.water / 1000).toLocaleString('ru-RU') + ' л']].map((b) => (
+          {[['ккал / день', fmtN(t.kcal)], ['воды / день', fmtL(t.water / 1000) + ' л']].map((b) => (
             <View key={b[0]} style={{ flex: 1, backgroundColor: palette.card2, borderRadius: 14, padding: 12, alignItems: 'center' }}>
               <Text style={{ fontWeight: '800', fontSize: 17, color: palette.ink }}>{b[1]}</Text>
               <Text style={{ fontSize: 11, color: palette.mut, fontWeight: '700' }}>{b[0]}</Text>

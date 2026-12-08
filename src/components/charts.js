@@ -1,5 +1,6 @@
 /* SVG-графики: кольцо прогресса, столбцы, линия веса */
 import React from 'react';
+import { View } from 'react-native';
 import Svg, { Circle, Defs, G, LinearGradient, Polygon, Polyline, Rect, Stop, Text as SvgText } from 'react-native-svg';
 import { useStore } from '../store';
 

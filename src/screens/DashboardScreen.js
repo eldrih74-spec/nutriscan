@@ -3,9 +3,9 @@ import React, { useCallback, useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import { useStore } from '../store';
-import { MEALS, MEAL_EMOJI, dayGet, dayTotals, fmtN, greet, mealName, mealTotals, ruDate, todayKey } from '../calc';
+import { MEALS, MEAL_EMOJI, dayGet, dayTotals, fmtL, fmtN, greet, mealName, mealTotals, ruDate, todayKey } from '../calc';
 import { Ring } from '../components/charts';
-import { Btn, Card, Sub, Title } from '../components/ui';
+import { Btn, Card, Chip, Field, Sub, Title } from '../components/ui';
 import { AddFoodModal } from './AddFoodModal';
 
 export function MealBlock({ dateKey, mealKey, label, onEdit, onAdd }) {
@@ -135,7 +135,7 @@ export default function DashboardScreen({ navigation }) {
           </View>
           <View>
             <Text style={{ fontSize: 24, fontWeight: '800', color: palette.ink }}>
-              {(day.water / 1000).toLocaleString('ru-RU')} <Text style={{ fontSize: 13, color: palette.mut }}>л из {(tg.water / 1000).toLocaleString('ru-RU')} л</Text>
+              {fmtL(day.water / 1000)} <Text style={{ fontSize: 13, color: palette.mut }}>л из {fmtL(tg.water / 1000)} л</Text>
             </Text>
             <Text style={{ fontSize: 12, color: palette.mut, fontWeight: '600' }}>Вода сегодня</Text>
           </View>

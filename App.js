@@ -173,13 +173,43 @@ function LockGate({ pin, onUnlock }) {
   );
 }
 
+/* Экран ошибки: в release-сборке React Native не показывает красный экран,
+   и любая неперехваченная JS-ошибка молча закрывает приложение.
+   Поэтому перехватываем её сами и показываем текст — его можно заскриншотить. */
+class ErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { err: null };
+  }
+  static getDerivedStateFromError(err) {
+    return { err };
+  }
+  componentDidCatch(err, info) {
+    console.error('App error:', err, info && info.componentStack);
+  }
+  render() {
+    if (this.state.err) {
+      const e = this.state.err;
+      const msg = 'Ошибка приложения\n\n' + (e && e.message ? e.message : String(e)) + (e && e.componentStack ? '\n' + e.componentStack : '');
+      return (
+        <View style={{ flex: 1, backgroundColor: '#fff', padding: 20, justifyContent: 'center' }}>
+          <Text selectable style={{ color: '#111', fontSize: 14 }}>{msg}</Text>
+        </View>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   return (
     <SafeAreaProvider>
-      <StoreProvider>
-        <StatusBar style="auto" />
-        <Root />
-      </StoreProvider>
+      <ErrorBoundary>
+        <StoreProvider>
+          <StatusBar style="auto" />
+          <Root />
+        </StoreProvider>
+      </ErrorBoundary>
     </SafeAreaProvider>
   );
 }
